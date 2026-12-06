@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leak-before-publish"
+version = "0.1.0"
+description = "Reviewer #2 with a SHA-256 microscope. Catch patient overlap, near-duplicate text, temporal causality leaks, candidate target proxies, and pre-split AST bugs before publication."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Himanshu Tripathi" }]
+keywords = ["data-leakage", "machine-learning", "medical-ai", "scikit-learn", "ast-audit", "sarif", "ai-agent-skill"]
+
+[project.urls]
+Homepage = "https://github.com/himanshu5trpth/leak-before-publish"
+Repository = "https://github.com/himanshu5trpth/leak-before-publish"
+Issues = "https://github.com/himanshu5trpth/leak-before-publish/issues"
+
+[project.scripts]
+leak = "leak:main"
+
+[tool.setuptools]
+package-dir = { "" = "leak-before-publish/scripts" }
+py-modules = ["leak"]
+packages = ["engine"]

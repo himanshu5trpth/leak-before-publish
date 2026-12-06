@@ -1,0 +1,20 @@
+{
+  "name": "leak-before-publish",
+  "version": "0.1.0",
+  "description": "Audit ML and medical-AI evaluation splits and training scripts for patient overlap, exact/near duplicates, temporal leaks, target proxies, and pre-split AST bugs.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "repository": "https://github.com/himanshu5trpth/leak-before-publish",
+  "license": "MIT",
+  "keywords": [
+    "ai-agent-skill",
+    "data-leakage",
+    "medical-ai",
+    "machine-learning",
+    "scikit-learn",
+    "ast-audit",
+    "sarif",
+    "leak"
+  ]
+}

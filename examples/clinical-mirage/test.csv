@@ -1,0 +1,7 @@
+record_id,patient_id,visit_date,age,biomarker_x,biomarker_y,clinical_note,diagnosis_code_proxy,outcome
+REC-2001,PAT-1001,2024-02-11,64,1.85,42.1,"Admitted for persistent chest tightness and elevated troponin level after stair climbing.",901,1
+REC-2002,PAT-1042,2024-10-03,68,1.91,48.3,"Patient presents in cardiology clinic with acute dyspnea and elevated troponin after brisk walking on level ground.",903,1
+REC-2003,PAT-1088,2024-06-22,61,1.62,39.7,"Recurrent exertional angina relieved by nitroglycerin during cardiology consult.",904,0
+REC-2004,PAT-2004,2024-12-05,47,0.36,16.0,"Low-risk dermatology skin check with normal baseline vitals and no chest pain.",103,0
+REC-2005,PAT-2005,2025-01-19,70,2.08,53.4,"Acute pulmonary congestion and elevated cardiac enzymes noted in triage.",907,1
+REC-2006,PAT-2006,2025-03-01,51,0.46,18.9,"Routine metabolic panel unremarkable; patient exercises three times weekly.",107,0

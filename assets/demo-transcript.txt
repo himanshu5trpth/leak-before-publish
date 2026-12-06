@@ -1,0 +1,88 @@
+$ leak --version
+Leak Before Publish (leak) 0.1.0
+
+$ leak demo
+=== Leak Before Publish v0.1.0 — Peer-Review Split Audit ===
+Overall Status: [FAIL] REJECT — 8 leakage defect(s) detected
+Reviewer Note:  Reviewer #2 has poured cold coffee on your ROC curve. Fix the split before touching Overleaf.
+Privacy Guard:  REDACTED (use --no-redact to unmask)
+
+Audited Splits:
+  - train |    12 row(s) | 9 col(s) | C:\Users\himan\PycharmProjects\Here I make my Skills\leak-before-publish\leak-before-publish\examples\clinical-mirage\train.csv (stdlib-csv)
+  - test  |     6 row(s) | 9 col(s) | C:\Users\himan\PycharmProjects\Here I make my Skills\leak-before-publish\leak-before-publish\examples\clinical-mirage\test.csv (stdlib-csv)
+
+Check Matrix:
+  [FAIL   ] Exact Row Duplicates: 1 normalized row hash(es) appear in multiple splits.
+  [FAIL   ] Feature-Identical Label Contradictions: 1 cross-split feature collision(s) carry conflicting labels.
+  [FAIL   ] Group / Patient ID Overlap: 3 'patient_id' entity ID(s) cross split boundaries.
+  [FAIL   ] Near-Duplicate Text / Row Similarity: 3 cross-split pair(s) exceeded similarity threshold 0.85.
+  [FAIL   ] Temporal Causality Ordering: Future timestamps found in earlier split on 'visit_date'.
+  [WARNING] Candidate Target-Proxy Detector: 3 candidate target-proxy column(s) flagged for domain review (WARNING only).
+  [FAIL   ] Training Pipeline AST Audit: Detected 3 preprocessing/split AST leakage defect(s) across 1 file(s).
+
+Findings (10):
+
+[1] [FAIL] (CRITICAL) LEAK-AST-001 [PIPELINE_AST] Pre-split `StandardScaler.fit_transform()` leakage before train/test split
+    Detail: Line 17 in 'leaky_pipeline.py' calls `StandardScaler.fit_transform()` on unsplit data (`X_scaled = scaler.fit_transform(X)`) before line 24. Fitting a preprocessing transformer on the full cohort leaks test statistics or synthetic minority neighbors.
+    Where:  C:\Users\himan\PycharmProjects\Here I make my Skills\leak-before-publish\leak-before-publish\examples\clinical-mirage\leaky_pipeline.py:17
+    Proof:  file=C:\Users\himan\PycharmProjects\Here I make my Skills\leak-before-publish\leak-before-publish\examples\clinical-mirage\leaky_pipeline.py, line=17, code=X_scaled = scaler.fit_transform(X)
+    Fix:    Move `StandardScaler` inside `sklearn.pipeline.Pipeline` or fit strictly on `X_train` after splitting.
+
+[2] [FAIL] (CRITICAL) LEAK-AST-002 [PIPELINE_AST] Evaluation split passed to `StandardScaler.fit_transform()`
+    Detail: Line 28 in 'leaky_pipeline.py' fits `StandardScaler` directly on test/validation data (`X_test_leaked = test_scaler.fit_transform(X_test)`). Only `.transform()` may run on evaluation splits.
+    Where:  C:\Users\himan\PycharmProjects\Here I make my Skills\leak-before-publish\leak-before-publish\examples\clinical-mirage\leaky_pipeline.py:28
+    Proof:  file=C:\Users\himan\PycharmProjects\Here I make my Skills\leak-before-publish\leak-before-publish\examples\clinical-mirage\leaky_pipeline.py, line=28, code=X_test_leaked = test_scaler.fit_transform(X_test)
+    Fix:    Fit exclusively on X_train (or inside a scikit-learn Pipeline) and call `.transform(X_test)`.
+
+[3] [FAIL] (CRITICAL) LEAK-AST-003 [PIPELINE_AST] Pre-split `SelectKBest.fit_transform()` leakage before train/test split
+    Detail: Line 21 in 'leaky_pipeline.py' calls `SelectKBest.fit_transform()` on unsplit data (`X_selected = selector.fit_transform(X_scaled, y)`) before line 24. Fitting a feature selector / dimensionality reducer / resampler on the full cohort leaks test statistics or synthetic minority neighbors.
+    Where:  C:\Users\himan\PycharmProjects\Here I make my Skills\leak-before-publish\leak-before-publish\examples\clinical-mirage\leaky_pipeline.py:21
+    Proof:  file=C:\Users\himan\PycharmProjects\Here I make my Skills\leak-before-publish\leak-before-publish\examples\clinical-mirage\leaky_pipeline.py, line=21, code=X_selected = selector.fit_transform(X_scaled, y)
+    Fix:    Move `SelectKBest` inside `sklearn.pipeline.Pipeline` or fit strictly on `X_train` after splitting.
+
+[4] [FAIL] (CRITICAL) LEAK-EXACT-001 [EXACT_DUPLICATE] Exact normalized row duplicates across splits (1 unique row hash(es))
+    Detail: Found 1 normalized row signature(s) shared across evaluation splits. Memorizing identical test rows inflates validation metrics.
+    Proof:  split_a=test, row_a=1, split_b=train, row_b=1, row_sha256=5c227fb3c81e, id_a=R***1 [sha256:26019489], id_b=R***1 [sha256:2e26a708]
+    Fix:    Deduplicate rows on normalized feature+record signatures before splitting.
+
+[5] [FAIL] (CRITICAL) LEAK-GROUP-001 [GROUP_OVERLAP] Group / patient leakage across splits on 'patient_id' (3 shared ID(s))
+    Detail: Found 3 unique 'patient_id' value(s) appearing in more than one split. Your model can memorize subject-specific baselines instead of generalizing.
+    Proof:  split_a=train, rows_a=[1], split_b=test, rows_b=[1], group_id=P***1 [sha256:c0efce7c], group_sha256=c0efce7c
+    Proof:  split_a=train, rows_a=[5], split_b=test, rows_b=[2], group_id=P***2 [sha256:ac5892b5], group_sha256=ac5892b5
+    Proof:  split_a=train, rows_a=[7], split_b=test, rows_b=[3], group_id=P***8 [sha256:7168079f], group_sha256=7168079f
+    Fix:    Replace row-level splitting with GroupShuffleSplit or StratifiedGroupKFold grouped by 'patient_id'.
+
+[6] [FAIL] (CRITICAL) LEAK-LABEL-002 [LABEL_CONTRADICTION] Feature-identical rows with conflicting 'outcome' labels (1)
+    Detail: Detected 1 feature signature(s) appearing across splits with contradictory 'outcome' targets. Even the Bayes-optimal model cannot win.
+    Proof:  split_a=test, row_a=3, label_a=0, split_b=train, row_b=7, label_b=1, feature_sha256=18fd26e369d6
+    Fix:    Audit label noise and deduplicate conflicting records before splitting.
+
+[7] [FAIL] (CRITICAL) LEAK-TIME-001 [TEMPORAL_LEAK] Temporal causality violation on 'visit_date' (training sees future relative to eval)
+    Detail: Detected 1 temporal ordering violation(s) on 'visit_date'. Training records occur after evaluation timestamps, leaking future distribution shifts or outcomes.
+    Proof:  violation=train_after_test, max_earlier_split=train, max_earlier_time=2025-04-15, max_earlier_row=12, min_later_split=test, min_later_time=2024-02-11, min_later_row=1, rows_after_cutoff=11
+    Fix:    Enforce a strict chronological cutoff on 'visit_date' so max(train) <= min(val) <= min(test).
+
+[8] [FAIL] (HIGH) LEAK-NEARDUP-001 [NEAR_DUPLICATE] Near-duplicate 'clinical_note' entries across splits (3 pair(s) >= 0.85)
+    Detail: Detected 3 cross-split text pair(s) in 'clinical_note' with TF-IDF n-gram cosine similarity >= 0.85. Paraphrased or copy-edited notes leak target signal.
+    Proof:  split_a=train, row_a=1, split_b=test, row_b=1, similarity=1.0, match_type=exact_normalized_text, text_a=[REDACTED TEXT len=89 words=12 sha256:fe9def53], text_b=[REDACTED TEXT len=89 words=12 sha256:fe9def53]
+    Proof:  split_a=train, row_a=7, split_b=test, row_b=3, similarity=1.0, match_type=exact_normalized_text, text_a=[REDACTED TEXT len=80 words=9 sha256:0bbdda40], text_b=[REDACTED TEXT len=80 words=9 sha256:0bbdda40]
+    Proof:  split_a=train, row_a=5, split_b=test, row_b=2, similarity=0.8766, match_type=near_duplicate_text, text_a=[REDACTED TEXT len=119 words=17 sha256:8c2c7e30], text_b=[REDACTED TEXT len=115 words=17 sha256:ff11b30b]
+    Fix:    Cluster near-duplicate text records before splitting and assign each cluster to one split.
+
+[9] [WARNING] (HIGH) LEAK-AST-005 [PIPELINE_AST] Row-level `train_test_split()` used in script referencing subject/group identifiers
+    Detail: Line 24 in 'leaky_pipeline.py' uses `train_test_split` (`X_train, X_test, y_train, y_test = train_test_split(X_selected, y, test_size=0.25, random_state=42)`), while the script references group/patient identifiers. Row-level splitting can place the same subject in train and test.
+    Where:  C:\Users\himan\PycharmProjects\Here I make my Skills\leak-before-publish\leak-before-publish\examples\clinical-mirage\leaky_pipeline.py:24
+    Proof:  file=C:\Users\himan\PycharmProjects\Here I make my Skills\leak-before-publish\leak-before-publish\examples\clinical-mirage\leaky_pipeline.py, line=24, code=X_train, X_test, y_train, y_test = train_test_split(X_selected, y, test_size=0.25, random_state=42)
+    Fix:    Switch to `GroupShuffleSplit` or `StratifiedGroupKFold` with `groups=df[group_col]`.
+
+[10] [WARNING] (MEDIUM) LEAK-PROXY-001 [TARGET_PROXY] Candidate target-proxy signal(s) detected (3 column(s))
+    Detail: Detected 3 column(s) strongly correlated with 'outcome' (Pearson, mutual information, or ID/row ordering). Treat strictly as a candidate proxy warning for domain inspection, never automated proof of leakage.
+    Proof:  column=biomarker_x, signal_type=|r|=0.974, NMI=1.000, pearson_r=0.9737, nmi=1.0, note=Candidate target proxy — requires domain verification, never proof of leakage.
+    Proof:  column=biomarker_y, signal_type=|r|=0.940, NMI=1.000, pearson_r=0.9405, nmi=1.0, note=Candidate target proxy — requires domain verification, never proof of leakage.
+    Proof:  column=diagnosis_code_proxy, signal_type=|r|=1.000, NMI=1.000, pearson_r=1.0, nmi=1.0, note=Candidate target proxy — requires domain verification, never proof of leakage.
+    Fix:    Inspect flagged columns with domain experts; drop post-outcome attributes, site codes, or label-encoded IDs.
+
+Scope & Uncertainty Notice: A PASS result means only that no overlap or leakage pattern was detected under the configured columns, similarity threshold, and static AST rules. Passing checks never prove that leakage is absent (for example, unconfigured proxy columns, site/scanner batch effects, or runtime-constructed features).
+
+$ leak audit --train examples/clinical-mirage/train.csv --test examples/clinical-mirage/test.csv --group-col patient_id --time-col visit_date --label-col outcome --text-col clinical_note --id-col record_id --pipeline examples/clinical-mirage/leaky_pipeline.py --format html --output assets/mirage-report.html
+Wrote report to C:\Users\himan\PycharmProjects\Here I make my Skills\leak-before-publish\leak-before-publish\assets\mirage-report.html

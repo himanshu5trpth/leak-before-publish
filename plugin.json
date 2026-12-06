@@ -1,0 +1,18 @@
+{
+  "name": "leak-before-publish",
+  "displayName": "Leak Before Publish",
+  "version": "0.1.0",
+  "description": "Reviewer #2 with a SHA-256 microscope. Audit ML/medical-AI datasets and training scripts for patient overlap, near-duplicate text, temporal causality violations, candidate target proxies, and pre-split scikit-learn AST bugs.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "homepage": "https://github.com/himanshu5trpth/leak-before-publish",
+  "repository": "https://github.com/himanshu5trpth/leak-before-publish",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Run /leak on our train/val/test CSVs and training script before submission",
+    "Scan train_model.py for pre-split StandardScaler, SelectKBest, or PCA leakage",
+    "Generate a Split Contamination Map HTML report and GroupShuffleSplit recommendation"
+  ]
+}

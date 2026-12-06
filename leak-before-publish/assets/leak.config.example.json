@@ -1,0 +1,14 @@
+{
+  "train": "examples/clinical-mirage/train.csv",
+  "test": "examples/clinical-mirage/test.csv",
+  "group_col": "patient_id",
+  "time_col": "visit_date",
+  "label_col": "outcome",
+  "text_col": "clinical_note",
+  "id_col": "record_id",
+  "pipeline": "examples/clinical-mirage/leaky_pipeline.py",
+  "sim_threshold": 0.85,
+  "redact": true,
+  "fail_on_warn": false,
+  "format": "terminal"
+}

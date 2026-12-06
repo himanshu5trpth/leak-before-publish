@@ -1,0 +1,13 @@
+{
+  "name": "leak-before-publish-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "plugins": [
+    {
+      "name": "leak-before-publish",
+      "source": "./",
+      "description": "Reviewer #2 with a SHA-256 microscope. Audit ML/medical-AI splits and training scripts for patient overlap, near-duplicates, temporal leaks, candidate proxies, and pre-split AST bugs."
+    }
+  ]
+}

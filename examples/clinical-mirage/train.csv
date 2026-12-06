@@ -1,0 +1,13 @@
+record_id,patient_id,visit_date,age,biomarker_x,biomarker_y,clinical_note,diagnosis_code_proxy,outcome
+REC-1001,PAT-1001,2024-02-11,64,1.85,42.1,"Admitted for persistent chest tightness and elevated troponin level after stair climbing.",901,1
+REC-1002,PAT-1002,2024-03-04,52,0.42,18.4,"Routine outpatient lipid check with normal sinus rhythm and clear lung fields.",102,0
+REC-1003,PAT-1003,2024-03-19,71,2.14,55.0,"Acute dyspnea on exertion accompanied by bilateral ankle edema and elevated BNP.",902,1
+REC-1004,PAT-1004,2024-04-08,45,0.38,15.2,"Annual wellness follow-up without cardiopulmonary complaints or medication changes.",104,0
+REC-1005,PAT-1042,2024-05-14,68,1.91,48.3,"Patient presents in cardiology clinic with acute dyspnea and elevated troponin following brisk walking on level ground.",903,1
+REC-1006,PAT-1006,2024-06-01,39,0.29,12.8,"Mild seasonal rhinitis treated with antihistamines; vital signs stable.",105,0
+REC-1007,PAT-1088,2024-06-22,61,1.62,39.7,"Recurrent exertional angina relieved by nitroglycerin during cardiology consult.",904,1
+REC-1008,PAT-1008,2024-07-10,55,0.51,21.0,"Post-viral fatigue resolving steadily; chest radiograph unremarkable.",108,0
+REC-1009,PAT-1009,2024-08-18,74,2.35,61.2,"Severe orthopnea and paroxysmal nocturnal dyspnea requiring intravenous diuresis.",905,1
+REC-1010,PAT-1010,2024-09-02,49,0.44,17.5,"Asymptomatic hypertension review with home blood pressure log within target.",110,0
+REC-1011,PAT-1011,2025-02-14,66,1.77,44.6,"Worsening angina episodes and mild ST depression observed on resting ECG.",906,1
+REC-1012,PAT-1012,2025-04-15,58,0.48,19.1,"Scheduled primary care visit for mild osteoarthritis; no cardiac symptoms.",112,0

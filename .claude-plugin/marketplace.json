@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "leak-before-publish-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "metadata": {
+    "description": "Install Leak Before Publish directly from GitHub.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "leak-before-publish",
+      "source": "./",
+      "description": "Audit ML/medical-AI evaluation splits and training scripts for data leakage before publication."
+    }
+  ]
+}

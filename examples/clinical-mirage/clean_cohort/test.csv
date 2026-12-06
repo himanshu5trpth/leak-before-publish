@@ -1,0 +1,5 @@
+record_id,patient_id,visit_date,age,biomarker_x,biomarker_y,clinical_note,outcome
+B-307,SUB-101,2024-07-15,61,1.65,41.2,"Referred for stress echocardiography following unexplained fatigue.",1
+B-812,SUB-102,2024-08-02,44,0.41,16.3,"Dermatology follow-up for benign nevus excision; cardiopulmonary review clear.",0
+B-459,SUB-103,2024-09-11,69,1.88,47.5,"Admitted overnight for atrial fibrillation with rapid ventricular response.",1
+B-128,SUB-104,2024-10-04,52,0.73,22.1,"Occupational health screening completed with normal spirometry results.",0
